@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>UniVet Kollégakereső – pilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#b4221c; --brand-dark:#790000; --gold:#f2e655;
+  --bg:#f5f3ed; --card:#ffffff; --ink:#1a1a1a; --muted:#6b6b66; --line:#e3e0d8;
+  --serif:'IBM Plex Serif',Georgia,'Times New Roman',serif;
+  --sans:'Work Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink)}
+header{background:var(--brand);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:14px}
+.badge{background:rgba(255,255,255,.16);border-radius:12px;padding:11px;color:#fff;display:flex}
+h1{margin:0;font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:.2px}
+#subtitle{margin:2px 0 0;font-size:13px;opacity:.9}
+.lang-btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
+.lang-btn:hover{background:rgba(255,255,255,.16)}
+main{max-width:720px;margin:0 auto;padding:24px 16px 40px}
+.search-wrap{position:relative}
+.s-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#8a867c;pointer-events:none}
+#q{width:100%;padding:14px 16px 14px 47px;font-size:16px;font-family:var(--sans);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(26,26,26,.06);outline:none;background:var(--card)}
+#q:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(180,34,28,.13)}
+.filters{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f-field{display:flex;flex-direction:column;gap:4px}
+.f-field label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.2px}
+.f-field input{padding:9px 11px;font-size:14px;font-family:var(--sans);border:1px solid var(--line);border-radius:8px;outline:none;background:#fff}
+.f-field input:focus{border-color:var(--brand)}
+#clearFilters{margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:#4a4a45;cursor:pointer}
+#clearFilters:hover{border-color:var(--brand-dark);color:var(--brand-dark)}
+#hint{color:var(--muted);font-size:14px;margin:16px 2px 8px}
+#tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;color:#4a4a45}
+#count{font-size:13px;color:var(--muted);margin:14px 2px 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 2px rgba(26,26,26,.04)}
+.card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.p-name{font-family:var(--serif);font-weight:600;font-size:16.5px;color:var(--ink)}
+.p-deg{font-size:13px;color:var(--muted);margin-top:2px}
+.p-link{font-size:13px;color:var(--brand-dark);text-decoration:none;white-space:nowrap;border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+.p-link:hover{border-color:var(--brand-dark)}
+.p-org{margin-top:8px;font-size:14px}
+.p-org a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #b3b3a8}
+.p-org a:hover{color:var(--brand-dark);border-bottom-color:var(--brand-dark)}
+.p-role{font-size:13.5px;color:#4a4a45;margin-top:2px}
+.p-contacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{border-radius:999px;padding:5px 12px;font-size:13px}
+.pill.phone{background:#efece4;color:var(--ink)}
+.pill.ext{background:#f7f3e3;color:#4a3f10}
+footer{max-width:720px;margin:0 auto;padding:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+footer a{color:inherit}
+footer .disc{margin-bottom:4px}
+@media (max-width:520px){.card-head{flex-direction:column}.p-link{align-self:flex-start}header{padding:14px 16px}.f-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+    </div>
+    <div>
+      <h1 id="appTitle">UniVet Kollégakereső</h1>
+      <p id="subtitle"></p>
+    </div>
+  </div>
+  <button id="langBtn" class="lang-btn" type="button">EN</button>
+</header>
+<main>
+  <div class="search-wrap">
+    <svg class="s-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+    <input id="q" type="search" autocomplete="off" autofocus placeholder="">
+  </div>
+  <div class="filters">
+    <div class="f-grid">
+      <div class="f-field"><label for="f_name" id="l_name"></label><input id="f_name" type="search" autocomplete="off"></div>
+      <div class="f-field"><label for="f_org" id="l_org"></label><input id="f_org" type="search" autocomplete="off" list="dl_org"><datalist id="dl_org"></datalist></div>
+      <div class="f-field"><label for="f_role" id="l_role"></label><input id="f_role" type="search" autocomplete="off" list="dl_role"><datalist id="dl_role"></datalist></div>
+      <div class="f-field"><label for="f_ext" id="l_ext"></label><input id="f_ext" type="search" autocomplete="off"></div>
+    </div>
+    <button id="clearFilters" type="button"></button>
+  </div>
+  <p id="hint"></p>
+  <div id="tags"></div>
+  <p id="count" hidden></p>
+  <div id="results"></div>
+</main>
+<footer id="footer"></footer>
+<script src="data.js"></script>
+<script src="search.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DATA = globalThis.UNIVET_DATA;
+  var S = globalThis.UniVetSearch;
+  var index = S.buildIndex(DATA.records);
+  var CAP = 50;
+  var FIDS = ['f_name', 'f_org', 'f_role', 'f_ext'];
+
+  var I18N = {
+    hu: {
+      appTitle: 'UniVet Koll\u00e9gakeres\u0151',
+      subtitle: 'Munkat\u00e1rsak \u00e9s el\u00e9rhet\u0151s\u00e9geik keres\u00e9se',
+      ph: 'Keress n\u00e9vre, beoszt\u00e1sra, tansz\u00e9kre vagy mell\u00e9kre\u2026',
+      fName: 'N\u00e9v',
+      fOrg: 'Tansz\u00e9k / szervezeti egys\u00e9g',
+      fRole: 'Beoszt\u00e1s',
+      fExt: 'Mell\u00e9k',
+      phfName: 'vezet\u00e9kn\u00e9v vagy keresztn\u00e9v',
+      phfOrg: 'pl. a tansz\u00e9kn\u00e9v t\u00f6red\u00e9ke',
+      phfRole: 'pl. beoszt\u00e1s',
+      phfExt: 'pl. mell\u00e9ksz\u00e1m',
+      clear: 'Sz\u0171r\u0151k t\u00f6rl\u00e9se',
+      empty: '\u00cdrd be, kit keresel, vagy haszn\u00e1ld a sz\u0171r\u0151ket. Kereshet\u0151 mez\u0151k:',
+      tag_name: 'N\u00e9v',
+      tag_department: 'Tansz\u00e9k',
+      tag_role: 'Beoszt\u00e1s',
+      tag_extension: 'Mell\u00e9k',
+      none: 'Nincs tal\u00e1lat. Pr\u00f3b\u00e1ld egyszer\u0171bb vagy r\u00f6videbb keres\u0151sz\u00f3val.',
+      found: '{n} tal\u00e1lat',
+      foundCapped: '{n} tal\u00e1lat \u2013 az els\u0151 {m} megjelen\u00edtve',
+      phone: 'Telefon',
+      ext: 'Mell\u00e9k',
+      extCentral: ' \u00b7 h\u00edvhat\u00f3 a (1) 478 4100 k\u00f6zponton',
+      profile: 'Profiloldal',
+      disclaimer: 'Nem hivatalos egyetemi alkalmaz\u00e1s \u2013 fejleszt\u00e9si pilot. Nem publikus.',
+      footerA: 'Adatforr\u00e1s: ',
+      footerB: ' \u00b7 Adat let\u00f6ltve: '
+    },
+    en: {
+      appTitle: 'UniVet Staff Directory',
+      subtitle: 'Search staff members and their contact details',
+      ph: 'Search by name, role, department or extension\u2026',
+      fName: 'Name',
+      fOrg: 'Department / unit',
+      fRole: 'Role',
+      fExt: 'Extension',
+      phfName: 'surname or first name',
+      phfOrg: 'e.g. part of a department name',
+      phfRole: 'e.g. role',
+      phfExt: 'e.g. extension number',
+      clear: 'Clear filters',
+      empty: 'Type who you are looking for, or use the filters. Searchable fields:',
+      tag_name: 'Name',
+      tag_department: 'Department',
+      tag_role: 'Role',
+      tag_extension: 'Extension',
+      none: 'No results. Try a shorter or simpler keyword.',
+      found: '{n} result(s)',
+      foundCapped: '{n} result(s) \u2013 showing first {m}',
+      phone: 'Phone',
+      ext: 'Extension',
+      extCentral: ' \u00b7 via central +36-1-478-4100',
+      profile: 'Profile page',
+      disclaimer: 'Not an official university application \u2013 development pilot. Not published.',
+      footerA: 'Data source: ',
+      footerB: ' \u00b7 Data fetched: '
+    }
+  };
+
+  var LANG = 'hu';
+  try { LANG = localStorage.getItem('univet_lang') || 'hu'; } catch (e) {}
+
+  var $q = document.getElementById('q');
+  var $tags = document.getElementById('tags');
+  var $hint = document.getElementById('hint');
+  var $count = document.getElementById('count');
+  var $results = document.getElementById('results');
+  var $footer = document.getElementById('footer');
+  var $langBtn = document.getElementById('langBtn');
+  var $subtitle = document.getElementById('subtitle');
+  var $clear = document.getElementById('clearFilters');
+  var $f = {};
+  FIDS.forEach(function (id) { $f[id] = document.getElementById(id); });
+
+  function t(key, vars) {
+    var dict = I18N[LANG] || I18N.hu;
+    var s = dict[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(String(vars[k])); });
+    }
+    return s;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function safeUrl(u) { return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null; }
+  function extBare(x) { return x.indexOf('/') === -1 && x.indexOf('(') === -1 && /^[+0-9][0-9\s,]*$/.test(x); }
+  function fv(id) { return $f[id].value.trim(); }
+
+  (function buildDatalists() {
+    function uniqSorted(arr) {
+      var seen = {}, out = [];
+      (arr || []).forEach(function (x) { if (x && !seen[x]) { seen[x] = 1; out.push(x); } });
+      out.sort(function (a, b) { return a.localeCompare(b, 'hu'); });
+      return out;
+    }
+    uniqSorted(DATA.records.map(function (r) { return r.org; })).forEach(function (v) {
+      document.getElementById('dl_org').appendChild(el('option', null, v));
+    });
+    uniqSorted(DATA.records.map(function (r) { return r.role; })).forEach(function (v) {
+      document.getElementById('dl_role').appendChild(el('option', null, v));
+    });
+  })();
+
+  function renderTags() {
+    $tags.textContent = '';
+    ['tag_name', 'tag_department', 'tag_role', 'tag_extension'].forEach(function (k) {
+      $tags.appendChild(el('span', 'tag', t(k)));
+    });
+  }
+
+  function card(r) {
+    var c = el('div', 'card');
+    var head = el('div', 'card-head');
+    var left = el('div');
+    left.appendChild(el('div', 'p-name', r.name));
+    if (r.degrees) left.appendChild(el('div', 'p-deg', r.degrees));
+    head.appendChild(left);
+    var pu = safeUrl(r.profile_url);
+    if (pu) {
+      var a = el('a', 'p-link', t('profile'));
+      a.href = pu; a.target = '_blank'; a.rel = 'noopener';
+      head.appendChild(a);
+    }
+    c.appendChild(head);
+
+    if (r.org) {
+      var orgLine = el('div', 'p-org');
+      var ou = safeUrl(r.org_url);
+      if (ou) {
+        var oa = document.createElement('a');
+        oa.href = ou; oa.target = '_blank'; oa.rel = 'noopener';
+        oa.textContent = r.org;
+        orgLine.appendChild(oa);
+      } else {
+        orgLine.textContent = r.org;
+      }
+      c.appendChild(orgLine);
+    }
+    if (r.role) c.appendChild(el('div', 'p-role', r.role));
+
+    var contacts = el('div', 'p-contacts');
+    (r.phones || []).forEach(function (p) {
+      contacts.appendChild(el('span', 'pill phone', t('phone') + ': ' + p));
+    });
+    (r.extensions || []).forEach(function (x) {
+      var xs = String(x);
+      contacts.appendChild(el('span', 'pill ext', t('ext') + ': ' + xs + (extBare(xs) ? t('extCentral') : '')));
+    });
+    if (contacts.childNodes.length) c.appendChild(contacts);
+    return c;
+  }
+
+  function buildFooter() {
+    $footer.textContent = '';
+    $footer.appendChild(el('div', 'disc', t('disclaimer')));
+    $footer.appendChild(document.createTextNode(t('footerA')));
+    var a = document.createElement('a');
+    var su = safeUrl(DATA.meta && DATA.meta.source_url);
+    a.href = su || '#'; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'univet.hu/kat/munkatarsak';
+    $footer.appendChild(a);
+    var d = String((DATA.meta && DATA.meta.fetched_at_utc) || '').slice(0, 10) || 'n/a';
+    $footer.appendChild(document.createTextNode(t('footerB') + d + ' \u00b7 ' + DATA.records.length + ' rekord'));
+  }
+
+  function render() {
+    document.documentElement.lang = LANG;
+    document.getElementById('appTitle').textContent = t('appTitle');
+    document.title = t('appTitle');
+    $subtitle.textContent = t('subtitle');
+    $q.placeholder = t('ph');
+    $q.setAttribute('aria-label', t('ph'));
+    $langBtn.textContent = LANG === 'hu' ? 'EN' : 'HU';
+    document.getElementById('l_name').textContent = t('fName');
+    document.getElementById('l_org').textContent = t('fOrg');
+    document.getElementById('l_role').textContent = t('fRole');
+    document.getElementById('l_ext').textContent = t('fExt');
+    $f.f_name.placeholder = t('phfName');
+    $f.f_org.placeholder = t('phfOrg');
+    $f.f_role.placeholder = t('phfRole');
+    $f.f_ext.placeholder = t('phfExt');
+    $clear.textContent = t('clear');
+    buildFooter();
+
+    var opts = { query: $q.value.trim(), name: fv('f_name'), org: fv('f_org'), role: fv('f_role'), ext: fv('f_ext') };
+    var anyFilter = opts.name || opts.org || opts.role || opts.ext;
+    if (!opts.query && !anyFilter) {
+      $hint.textContent = t('empty');
+      $hint.hidden = false;
+      renderTags();
+      $tags.hidden = false;
+      $count.hidden = true;
+      $results.textContent = '';
+      return;
+    }
+    $hint.hidden = true;
+    $tags.hidden = true;
+    var hits = S.searchAdvanced(index, opts);
+    $results.textContent = '';
+    $count.hidden = false;
+    if (!hits.length) { $count.textContent = t('none'); return; }
+    $count.textContent = hits.length > CAP ? t('foundCapped', { n: hits.length, m: CAP }) : t('found', { n: hits.length });
+    hits.slice(0, CAP).forEach(function (h) { $results.appendChild(card(h.rec)); });
+  }
+
+  $q.addEventListener('input', render);
+  FIDS.forEach(function (id) { $f[id].addEventListener('input', render); });
+  $clear.addEventListener('click', function () {
+    FIDS.forEach(function (id) { $f[id].value = ''; });
+    render();
+  });
+  $langBtn.addEventListener('click', function () {
+    LANG = LANG === 'hu' ? 'en' : 'hu';
+    try { localStorage.setItem('univet_lang', LANG); } catch (e) {}
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
